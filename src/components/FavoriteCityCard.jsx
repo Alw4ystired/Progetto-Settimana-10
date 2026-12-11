@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { Card, Spinner } from 'react-bootstrap'
 import { getMeteo } from '../services/weatherApi'
 import WeatherIcon from './WeatherIcon'
@@ -10,7 +11,7 @@ const FavoriteCityCard = ({ city }) => {
   const [errore, setErrore] = useState(null)
 
   useEffect(() => {
-     const carica = async () => {
+    const carica = async () => {
       setIsLoading(true)
       setErrore(null)
       try {
@@ -27,30 +28,32 @@ const FavoriteCityCard = ({ city }) => {
   const tempo = meteo?.weather?.[0]
 
   return (
-    <Card className="h-100 text-center">
-      <Card.Body>
-        <Card.Title>{city}</Card.Title>
+    <Link to={`/meteo/${encodeURIComponent(city)}`} className="d-block h-100 text-decoration-none">
+      <Card className="h-100 text-center">
+        <Card.Body>
+          <Card.Title>{city}</Card.Title>
 
-        {isLoading && (
-          <Spinner animation="border" size="sm" role="status">
-            <span className="visually-hidden">Caricamento...</span>
-          </Spinner>
-        )}
+          {isLoading && (
+            <Spinner animation="border" size="sm" role="status">
+              <span className="visually-hidden">Caricamento...</span>
+            </Spinner>
+          )}
 
-        {errore && <p className="text-danger small mb-0">Meteo non disponibile</p>}
+          {errore && <p className="text-danger small mb-0">Meteo non disponibile</p>}
 
-        {!isLoading && !errore && meteo && (
-          <>
-            <WeatherIcon icon={tempo?.icon} description={tempo?.description} />
-            <p className="fs-2 mb-0">{Math.round(meteo.main.temp)}°</p>
-            <p className="text-capitalize mb-1">{tempo?.description}</p>
-            <p className="small text-body-secondary mb-0">
-              min {Math.round(meteo.main.temp_min)}° · max {Math.round(meteo.main.temp_max)}°
-            </p>
-          </>
-        )}
-      </Card.Body>
-    </Card>
+          {!isLoading && !errore && meteo && (
+            <>
+              <WeatherIcon icon={tempo?.icon} description={tempo?.description} />
+              <p className="fs-2 mb-0">{Math.round(meteo.main.temp)}°</p>
+              <p className="text-capitalize mb-1">{tempo?.description}</p>
+              <p className="small text-body-secondary mb-0">
+                min {Math.round(meteo.main.temp_min)}° · max {Math.round(meteo.main.temp_max)}°
+              </p>
+            </>
+          )}
+        </Card.Body>
+      </Card>
+    </Link>
   )
 }
 
