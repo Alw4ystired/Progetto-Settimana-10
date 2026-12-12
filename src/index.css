@@ -1,0 +1,35 @@
+/* Variabili globali: i nostri colori, e quelli di Bootstrap sovrascritti */
+:root {
+    --bg-1: #0b1424;
+    --bg-2: #13233d;
+    --surface: rgba(255, 255, 255, 0.055);
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #e6ecf5;
+    --muted: rgba(230, 236, 245, 0.65);
+    --amber: #ffb547;
+    --teal: #3dd6c6;
+    --blue: #5aa9ff;
+    --danger: #ff6b6b;
+    --radius: 20px;
+
+    /* variabili di Bootstrap: le cambiamo qui invece di riscrivere le sue classi */
+    --bs-body-font-family: 'Outfit', system-ui, sans-serif;
+    --bs-body-bg: var(--bg-1);
+    --bs-body-color: var(--text);
+    --bs-link-color-rgb: 255, 181, 71;
+    --bs-link-hover-color-rgb: 255, 208, 138;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(1200px 600px at 85% -10%, rgba(255, 181, 71, 0.12), transparent 60%),
+        linear-gradient(180deg, var(--bg-2), var(--bg-1) 60%);
+    background-attachment: fixed;
+}
+
+/* Icona piccola per la lista dei prossimi giorni */
+.icon-sm {
+    width: 44px;
+    height: 44px;
+}
