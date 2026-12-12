@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { Card, Spinner } from 'react-bootstrap'
+import { Spinner } from 'react-bootstrap'
+import { FiArrowRight } from 'react-icons/fi'
+import { capitalize, weatherTheme } from '../utils/format'
 import { getMeteo } from '../services/weatherApi'
 import WeatherIcon from './WeatherIcon'
 
@@ -11,50 +13,55 @@ const FavoriteCityCard = ({ city }) => {
   const [errore, setErrore] = useState(null)
 
   useEffect(() => {
+    const controller = new AbortController()
     const carica = async () => {
       setIsLoading(true)
       setErrore(null)
       try {
-        setMeteo(await getMeteo(city))
+        setMeteo(await getMeteo('weather', city, controller.signal))
       } catch (err) {
-        setErrore(err.message)
+        if (err.name !== 'AbortError') setErrore(err.message)
       } finally {
-        setIsLoading(false)
+        if (!controller.signal.aborted) setIsLoading(false)
       }
     }
     carica()
+    return () => controller.abort() // annulla la richiesta se la card sparisce
   }, [city]) // riparte solo se cambia la città ricevuta come prop
 
+
   const tempo = meteo?.weather?.[0]
+  // finché il meteo non c'è, uso il tema "nuvoloso"
+  const theme = tempo ? weatherTheme(tempo.id, tempo.icon) : 'clouds'
 
   return (
-    <Link to={`/meteo/${encodeURIComponent(city)}`} className="d-block h-100 text-decoration-none">
-      <Card className="h-100 text-center">
-        <Card.Body>
-          <Card.Title>{city}</Card.Title>
+    // Tutta la card è il Link: le classi del collega vanno direttamente qui
+    <Link to={`/meteo/${encodeURIComponent(city)}`} className={`fav-card theme-${theme}`}>
+      <div className="fav-card-top">
+        <h3>{city}</h3>
+        {tempo && <WeatherIcon icon={tempo.icon} description={tempo.description} className="weather-icon" />}
+      </div>
 
-          {isLoading && (
-            <Spinner animation="border" size="sm" role="status">
-              <span className="visually-hidden">Caricamento...</span>
-            </Spinner>
-          )}
-
-          {errore && <p className="text-danger small mb-0">Meteo non disponibile</p>}
-
-          {!isLoading && !errore && meteo && (
-            <>
-              <WeatherIcon icon={tempo?.icon} description={tempo?.description} />
-              <p className="fs-2 mb-0">{Math.round(meteo.main.temp)}°</p>
-              <p className="text-capitalize mb-1">{tempo?.description}</p>
-              <p className="small text-body-secondary mb-0">
-                min {Math.round(meteo.main.temp_min)}° · max {Math.round(meteo.main.temp_max)}°
-              </p>
-            </>
-          )}
-        </Card.Body>
-      </Card>
+      {isLoading && (
+        <Spinner animation="border" size="sm" role="status" className="mt-3">
+          <span className="visually-hidden">Caricamento...</span>
+        </Spinner>
+      )}
+      {errore && <p className="fav-desc">Meteo non disponibile</p>}
+      {!isLoading && !errore && meteo && (
+        <>
+          <p className="fav-temp">{Math.round(meteo.main.temp)}°</p>
+          <p className="fav-desc">{capitalize(tempo?.description)}</p>
+          <p className="fav-range">
+            min {Math.round(meteo.main.temp_min)}° · max {Math.round(meteo.main.temp_max)}°
+          </p>
+        </>
+      )}
+      <span className="fav-cta">
+        Vedi dettaglio <FiArrowRight aria-hidden="true" />
+      </span>
     </Link>
   )
 }
 
-export default FavoriteCityCard
+export default FavoriteCityCard

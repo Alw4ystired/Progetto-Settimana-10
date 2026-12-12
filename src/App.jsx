@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import Home from './pages/Home'
 import CityDetail from './pages/CityDetail'
 import NotFound from './pages/NotFound'
+import './App.css'
 
 // La Route genitore mostra sempre il Layout (header + footer).
 // Le Route figlie compaiono al posto di <Outlet /> dentro il Layout.

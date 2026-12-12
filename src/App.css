@@ -1,0 +1,759 @@
+/* ---------- Card e liste di Bootstrap, adattate allo sfondo scuro ---------- */
+.card {
+    --bs-card-bg: var(--surface);
+    --bs-card-border-color: var(--border);
+    --bs-card-border-radius: var(--radius);
+    --bs-card-inner-border-radius: var(--radius);
+}
+
+.list-group {
+    --bs-list-group-bg: transparent;
+    --bs-list-group-border-color: var(--border);
+}
+
+/* ---------- Pulsanti e pillole dell'header in color ambra ---------- */
+.btn-primary {
+    --bs-btn-bg: var(--amber);
+    --bs-btn-border-color: var(--amber);
+    --bs-btn-color: #1a1206;
+    --bs-btn-hover-bg: #ffc76e;
+    --bs-btn-hover-border-color: #ffc76e;
+    --bs-btn-hover-color: #1a1206;
+    --bs-btn-disabled-bg: #ffc76e;
+    --bs-btn-disabled-border-color: #ffc76e;
+    --bs-btn-disabled-color: #1a1206;
+}
+
+.nav-pills {
+    --bs-nav-pills-link-active-bg: var(--amber);
+    --bs-nav-pills-link-active-color: #1a1206;
+}
+
+/* ---------- Card con il tema del meteo ---------- */
+.theme-card {
+    color: #fff;
+    border: 0;
+}
+
+/* le classi "utility" di Bootstrap usano !important, quindi serve anche qui */
+.theme-card .text-body-secondary {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.theme-clear {
+    background: linear-gradient(145deg, #f7a541, #e0663a 70%, #b8434f);
+}
+
+.theme-clouds {
+    background: linear-gradient(145deg, #5b7598, #34496b 70%, #26364f);
+}
+
+.theme-rain {
+    background: linear-gradient(145deg, #2d7d8c, #1d4f6b 70%, #18334d);
+}
+
+.theme-storm {
+    background: linear-gradient(145deg, #5e4c9c, #352e63 70%, #1f1c3d);
+}
+
+.theme-snow {
+    background: linear-gradient(145deg, #9fc4e4, #6c90b8 70%, #4a6a91);
+}
+
+.theme-mist {
+    background: linear-gradient(145deg, #8a95a5, #5c6878 70%, #3f4855);
+}
+
+.theme-night {
+    background: linear-gradient(145deg, #2a3a74, #182451 70%, #0e1633);
+}
+
+/* ---------- Pannelli generici (prossimi giorni e grafico) ---------- */
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    height: 100%;
+}
+
+.panel-title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 1rem;
+}
+
+/* ---------- Card delle città preferite ---------- */
+.fav-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    /* aggiunta mia: card tutte alte uguali dentro le Col */
+    min-height: 210px;
+    padding: 1.25rem 1.35rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--text);
+    border: 1px solid var(--border);
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.fav-card:hover {
+    color: var(--text);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.fav-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.fav-card h3 {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.fav-card .weather-icon {
+    font-size: 3rem; /* le icone react-icons si dimensionano come il testo */
+    margin: -0.25rem -0.25rem 0 0;
+}
+
+.fav-temp {
+    font-size: 2.6rem;
+    font-weight: 300;
+    margin: 0.25rem 0 0;
+    line-height: 1;
+}
+
+.fav-desc {
+    margin: 0.35rem 0 0;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.fav-range {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.65);
+    margin: 0.2rem 0 0;
+}
+
+.fav-cta {
+    margin-top: auto;
+    /* spinge Vedi dettaglio in fondo alla card */
+    display: flex;
+    align-items: center;
+    gap: 0.3rem; /* spazio tra il testo e la freccia */
+    padding-top: 0.75rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- Card dei valori (vento, pioggia, temperatura, umidità) ---------- */
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+    /* aggiunta mia: card tutte alte uguali dentro le Col */
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.25rem;
+    position: relative;
+}
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.accent-amber .stat-icon {
+    background: rgba(255, 181, 71, 0.15);
+    color: var(--amber);
+}
+
+.accent-teal .stat-icon {
+    background: rgba(61, 214, 198, 0.15);
+    color: var(--teal);
+}
+
+.accent-blue .stat-icon {
+    background: rgba(90, 169, 255, 0.15);
+    color: var(--blue);
+}
+
+.accent-violet .stat-icon {
+    background: rgba(165, 139, 255, 0.15);
+    color: var(--violet);
+}
+
+.stat-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.stat-value small {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.stat-delta {
+    position: absolute;
+    top: 0.75rem;
+    right: 1rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.stat-delta.up b {
+    color: #4ade80;
+}
+
+.stat-delta.down b {
+    color: var(--danger);
+}
+
+.stat-delta.flat b {
+    color: var(--blue);
+}
+
+/* ---------- Grafico ---------- */
+.chart-box {
+    position: relative;
+    height: 300px;
+}
+
+/* ---------- Lista dei prossimi giorni ---------- */
+.forecast-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.forecast-item {
+    display: grid;
+    /* prima riga: giorno | icona | pioggia (a destra); la seconda riga è .fc-temps */
+    grid-template-columns: 1fr 44px 48px;
+    align-items: center;
+    gap: 0.2rem 0.5rem; /* 0.2rem tra le due righe, 0.5rem tra le colonne */
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.forecast-item:last-child {
+    border-bottom: 0;
+}
+
+.fc-day {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.fc-day small {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.forecast-item .weather-icon {
+    font-size: 2rem; /* le icone react-icons si dimensionano come il testo */
+}
+
+.fc-pop {
+    font-size: 0.8rem;
+    color: var(--blue);
+    text-align: right;
+}
+
+.fc-min {
+    color: var(--muted);
+    text-align: right;
+}
+
+.fc-max {
+    font-weight: 600;
+}
+
+/* Seconda riga del giorno: occupa tutte e tre le colonne */
+.fc-temps {
+    grid-column: 1 / -1; /* dalla prima all'ultima colonna */
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.fc-temps .fc-min,
+.fc-temps .fc-max {
+    width: 2.4rem; /* stessa larghezza a sinistra e a destra: le barrette partono tutte allo stesso punto */
+}
+
+.fc-temps .fc-max {
+    text-align: right;
+}
+
+.fc-bar {
+    position: relative;
+    flex: 1; /* la barretta prende tutto lo spazio tra minima e massima */
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.fc-bar span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+    min-width: 6px;
+}
+
+/* ---------- Telefono ---------- */
+@media (max-width: 575px) {
+    .chart-box {
+        height: 240px;
+    }
+}
+
+/* ---------- Card principale del dettaglio (come quella del collega) ---------- */
+.hero-card {
+    border-radius: 28px;
+    padding: 2rem 2.25rem;
+    height: 100%;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* nome in alto, temperatura in basso */
+    position: relative;
+    /* serve al cerchio ::after */
+    overflow: hidden;
+    /* taglia la parte del cerchio che esce dalla card */
+    color: #fff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* Il cerchio chiaro in alto a destra: un elemento "finto" creato dal CSS */
+.hero-card::after {
+    content: '';
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    right: -120px;
+    top: -140px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+}
+
+.hero-top,
+.hero-main {
+    position: relative;
+    z-index: 1;
+    /* testi e icona stanno SOPRA il cerchio */
+}
+
+.hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.hero-city {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin: 0;
+}
+
+.hero-country {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem; /* spazio tra il segnaposto e il nome del paese */
+    margin: 0.25rem 0 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+}
+
+.hero-time {
+    font-size: 1.4rem;
+    font-weight: 300;
+    background: rgba(0, 0, 0, 0.18);
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+}
+
+.hero-main {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.hero-temp {
+    font-size: clamp(4rem, 9vw, 6.5rem);
+    font-weight: 200;
+    line-height: 1;
+    margin: 1.5rem 0 0.25rem;
+}
+
+.hero-desc {
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.hero-range {
+    margin: 0.35rem 0 0;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.hero-icon {
+    font-size: 9rem; /* le icone react-icons si dimensionano come il testo */
+    line-height: 1;
+    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.3));
+    margin: -1rem -0.5rem -0.5rem 0;
+}
+
+/* ---------- Alba e tramonto: due riquadri compatti ---------- */
+.sun-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+.sun-card .panel-title {
+  margin-bottom: 0.6rem;
+}
+.sun-box {
+  flex: 1; /* i due riquadri si dividono lo spazio della card */
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.sun-box + .sun-box {
+  margin-top: 0.6rem; /* spazio solo tra il primo e il secondo riquadro */
+}
+.sun-box-icon {
+  font-size: 1.75rem; /* dimensione dell'icona react-icons */
+  line-height: 1;
+  color: var(--amber);
+}
+.sun-box-title {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0.1rem 0 0;
+}
+.sun-box-info {
+  margin: 0;
+  line-height: 1.2;
+}
+.sun-box-time {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.sun-box-rel {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-left: 0.4rem;
+}
+
+/* Da 992px in su (lg) la card di alba e tramonto non decide l'altezza della riga:
+   la colonna diventa il riferimento e la card la riempie "a pressione" (position: absolute).
+   Così l'altezza della riga la decide solo la card della città, che resta come prima. */
+@media (min-width: 992px) {
+  .sun-col {
+    position: relative;
+  }
+  .sun-col .sun-card {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--bs-gutter-x) * 0.5); /* rispetta lo spazio tra le colonne di Bootstrap */
+    right: calc(var(--bs-gutter-x) * 0.5);
+    height: auto;
+  }
+}
+
+/* ---------- Prossimi giorni: titolo con la legenda accanto ---------- */
+.fc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.fc-head .panel-title {
+    margin: 0;
+}
+
+.fc-legend {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.fc-legend-pop {
+    color: var(--blue);
+    margin-right: 0.4rem;
+}
+
+.fc-legend-bar {
+    width: 28px;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+}
+
+/* ---------- Card principale da telefono ---------- */
+@media (max-width: 575px) {
+    .hero-card {
+        padding: 1.5rem;
+    }
+
+    .hero-icon {
+        font-size: 6rem;
+    }
+}
+
+/* ---------- Tendina dei suggerimenti della ricerca ---------- */
+.search-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1050;
+    margin-top: 0.35rem;
+    background-color: var(--bg-2);
+    --bs-list-group-bg: var(--bg-2);
+    --bs-list-group-border-color: var(--border);
+    --bs-list-group-action-hover-bg: #2f353e;
+    --bs-list-group-action-hover-color: var(--text);
+    --bs-list-group-action-active-bg: #3a3b3c;
+    --bs-list-group-action-active-color: var(--text);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Bottone dentro il campo di ricerca ---------- */
+.search-field {
+  position: relative; 
+  flex-grow: 1; /* il campo occupa tutto lo spazio prima di Cerca */
+}
+.search-input {
+  padding-right: 2.4rem;
+}
+.search-clear {
+  position: absolute;
+  top: 50%;
+  right: 0.45rem;
+  transform: translateY(-50%);
+  width: 1.7rem;
+  height: 1.7rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.search-clear:hover,
+.search-clear:focus-visible {
+  background-color: rgba(255, 181, 71, 0.15);
+  color: var(--amber);
+  outline: none;
+}
+
+/* ---------- Icone react-icons ---------- */
+/* Icona grande del meteo nella card della città (dettaglio) */
+.detail-weather-icon {
+  font-size: 10rem;
+  line-height: 1;
+}
+/* Icone delle quattro statistiche: una riga sopra l'etichetta */
+.stat-card-icon {
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+@media (max-width: 575px) {
+  .detail-weather-icon {
+    font-size: 6.5rem;
+  }
+}
+/* ---------- Grafico delle temperature: riempie la sua card ---------- */
+/* Su schermi larghi l'altezza della riga la decide la card «Prossimi giorni»
+   (finisce dove finisce l'ultimo giorno) e il grafico si allunga fino a lì. */
+.chart-area {
+  position: relative; /* serve a Chart.js per prendere le misure */
+  flex: 1; /* prende tutta l'altezza libera della card sotto il titolo */
+  min-height: 220px; /* minimo basso: così è il grafico ad adattarsi ai prossimi giorni, non il contrario */
+}
+/* Sotto i 992px le card vanno una sotto l'altra: il grafico ha la sua altezza */
+@media (max-width: 991px) {
+  .chart-area {
+    min-height: 300px;
+  }
+}
+
+/* ---------- Prossimi giorni: card compatta (decide l'altezza della riga) ---------- */
+.forecast-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+.forecast-panel .fc-head {
+  margin-bottom: 0.4rem;
+}
+.forecast-panel .forecast-list {
+  flex: 1; /* la lista prende lo spazio sotto il titolo */
+  min-height: 0;
+  overflow: hidden; /* niente barra di scorrimento */
+}
+.forecast-panel .forecast-item {
+  padding: 0.3rem 0;
+  gap: 0.1rem 0.5rem;
+}
+/* giorno e data sulla stessa riga: "Dom 13/12" */
+.forecast-panel .fc-day {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.forecast-panel .weather-icon {
+  font-size: 1.6rem;
+}
+
+/* Da telefono il grafico può essere più basso */
+@media (max-width: 575px) {
+  .chart-area {
+    min-height: 240px;
+  }
+}
+
+/* Header "sticky": resta attaccato in alto quando scorri la pagina.
+   Lo sfondo è semitrasparente e sfoca quello che gli passa sotto (effetto vetro). */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020; /* sopra al contenuto della pagina */
+  background: rgba(11, 20, 36, 0.7); /* --bg-1 al 70%: si intravede cosa c'è sotto */
+  backdrop-filter: blur(14px); /* sfoca il contenuto che scorre sotto l'header */
+  -webkit-backdrop-filter: blur(14px); /* lo stesso, per Safari */
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---------- Logo EpiMeteo ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--text);
+}
+.brand:hover {
+  color: var(--text);
+}
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center; /* icona centrata nel riquadro */
+  border-radius: 14px;
+  background: rgba(255, 181, 71, 0.15);
+  color: var(--amber);
+  font-size: 2.1rem; /* dimensione dell'icona react-icons */
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+.brand:hover .brand-icon {
+  transform: rotate(20deg); /* piccolo dettaglio: il sole "gira" al passaggio del mouse */
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.brand-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em; /* lettere un po' più strette: effetto "logo" */
+  color: var(--amber); /* "Epi" */
+}
+.brand-name span {
+  color: var(--text); /* "Meteo" */
+}
+.brand-date {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ---------- Pillole delle città preferite ---------- */
+.fav-pills {
+  margin-left: auto; /* spinge le pillole tutte a destra */
+}
+.fav-pills .nav-link {
+  --bs-nav-link-color: var(--muted);
+  --bs-nav-link-hover-color: var(--text);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px; /* forma a pillola */
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+}
+.fav-pills .nav-link:hover {
+  border-color: var(--border);
+}
+/* la città aperta: sfondo ambra (impostato in .nav-pills, più in alto in questo file) */
+.fav-pills .nav-link.active {
+  font-weight: 600;
+}
+
+/* ---------- Campo di ricerca nell'header ---------- */
+.app-header .form-control {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: var(--border);
+}
+.app-header .form-control::placeholder {
+  color: var(--muted);
+}
+/* quando ci clicchi dentro: bordo e alone ambra invece del blu di Bootstrap */
+.app-header .form-control:focus {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 181, 71, 0.6);
+  box-shadow: 0 0 0 0.2rem rgba(255, 181, 71, 0.15);
+}
